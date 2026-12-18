@@ -35,3 +35,10 @@ def test_history_tracked():
     out=evolve_schedules(999000,popn=8,gens=2)
     assert len(out['history'])==3 and out['history'][0]['gen']==0
     assert 0<out['history'][-1]['unique_fraction']<=1
+from euclid import run_stress
+def test_stress_reflection_exact():
+    p=((0,1,2,3),(2,2,2,4),0.18)
+    a=run_stress(21,p); b=run_stress(21,p,transform='fliplr',reflect_world=True)
+    assert abs(a['cryst']-b['cryst'])<=1e-12
+def test_stress_drop_program():
+    r=run_stress(22,((3,),(10,),0.18)); assert 0<=r['cryst']<=1 and abs(r['dose']-1.8)<1e-9

@@ -227,3 +227,36 @@ def population_snapshot(pop):
         mean_dwell_symmetry=float(np.mean(
             [1-np.std(p[1])/np.mean(p[1]) for p in pop])),
         modal_order_share=max(orders.values())/len(pop))
+
+# --- v0.6.0 stress tests (toy only) ---
+def run_stress(seed,prog,metric='cross',shuffled=False,transform=None,
+               reflect_world=False,reflect_intermediates=False):
+    """transform: None|'fliplr'|'transpose' applied to all patterns+final.
+    reflect_world also reflects init+carriers (exact equivariance check).
+    reflect_intermediates: fliplr intermediate targets only, final unchanged."""
+    seq,dwell,f=prog
+    pats=[p.copy() for p in PATS]; fin=FINAL.copy()
+    if transform=='fliplr': pats=[np.fliplr(p) for p in pats]; fin=np.fliplr(fin)
+    elif transform=='transpose': pats=[p.T.copy() for p in pats]; fin=fin.T.copy()
+    r_init=np.random.default_rng(seed+1000003); r_car=np.random.default_rng(seed+2000003)
+    r_sh=np.random.default_rng(seed+4000003)
+    x=r_init.normal(0,0.1,(N,N)); carriers=(r_car.random((N,N))<f).astype(float)
+    if reflect_world: x=np.fliplr(x); carriers=np.fliplr(carriers)
+    weak=weak_mask(fin); beta=np.where(weak,1.1,1.8)
+    for pi,steps in zip(seq,dwell):
+        target=pats[pi].copy()
+        if reflect_intermediates and pi!=3: target=np.fliplr(target)
+        if shuffled and pi!=3:
+            target=r_sh.permutation(target.ravel()).reshape(N,N)
+        b=broadcast(carriers,target,metric)
+        for _ in range(steps):
+            x=np.tanh(beta*(1.1*apply_kernel(x,metric)+3.0*b))
+            x=np.where(carriers>0,target,x)
+    cryst=float(np.mean((np.sign(x)==fin)&(np.abs(x)>0.5)))
+    dose=float(f*sum(dwell))
+    return dict(cryst=cryst,dose=dose,efficiency=max(0.0,cryst-0.50)/dose)
+def stress_arm(seeds,prog,**kw):
+    rs=[run_stress(s,prog,**kw) for s in seeds]
+    cryst=float(np.mean([r['cryst'] for r in rs])); dose=rs[0]['dose']
+    return dict(cryst=cryst,dose=dose,efficiency=max(0.0,cryst-0.50)/dose,
+                cryst_per_seed=[r['cryst'] for r in rs])

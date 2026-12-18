@@ -50,3 +50,10 @@ peak 0.711/0.708 decaying to 0.090/0.087, carrier placement symmetry null
 competition breaks population symmetry early; allocation, not placement
 symmetry, is the lever.**
 Files add: run_v040.py, run_v050.py, prereg/results v0.4.0-v0.5.0.
+v0.6.0 outside-review stress tests **10/10 primary + 9/10 robustness**
+(tests 13/13): shuffle/reverse/drop schedule does not break champion
+(drop dose->final 0.650/0.644 > champion 0.610/0.611); reflection
+equivariance exact per seed (max diff 0.0); transpose diff 0.001;
+order-permutation range 0.019/0.022 vs allocation gain +0.075 — no
+efficiency-formula leakage. FAIL kept: K9 robustness content-interaction
++0.003 < 0.005 bar. Files add: run_v060.py, prereg/results v0.6.0.
