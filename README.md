@@ -57,3 +57,17 @@ equivariance exact per seed (max diff 0.0); transpose diff 0.001;
 order-permutation range 0.019/0.022 vs allocation gain +0.075 — no
 efficiency-formula leakage. FAIL kept: K9 robustness content-interaction
 +0.003 < 0.005 bar. Files add: run_v060.py, prereg/results v0.6.0.
+v0.7.0 crystallize event in fecundity confirmation **9/10 + 9/10**
+(tests 15/15): event = cryst>=0.55 sustained 2 steps, fecundity counts
+only if event occurs. Champion event rate 0.938/0.979 latency 8.65/8.33
+confirmed efficiency 0.0602/0.0626 vs single 0.583/0.604, 24.92/24.85,
+0.0191/0.0191; drop rate 1.000 latency 2.35; alloc-low 0.146/0.104;
+no-carrier 0.000. FAILs kept: E7 primary event interaction +0.021<0.08;
+E9 robustness confirmed-efficiency gap +0.0058<0.008.
+v0.8.0 corrected event laws **10/10 + 10/10 (100%)**, 96/arm fresh seeds:
+champion rate 0.958/0.948, single 0.646/0.562, single shuffle drop
+0.292/0.281 vs champion drop 0.167/0.208, confirmed-efficiency gap
++0.0114/+0.0144. **Fecundity is confirmed by the crystallize event;
+allocation gates confirmation; content loss bounded for champion,
+severe for long-dwell single.** Files add: run_v070.py, run_v080.py,
+prereg/results v0.7.0-v0.8.0.

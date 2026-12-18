@@ -42,3 +42,14 @@ def test_stress_reflection_exact():
     assert abs(a['cryst']-b['cryst'])<=1e-12
 def test_stress_drop_program():
     r=run_stress(22,((3,),(10,),0.18)); assert 0<=r['cryst']<=1 and abs(r['dose']-1.8)<1e-9
+from euclid import run_event, crystallize_event
+def test_event_definition():
+    assert crystallize_event([0.4,0.56,0.57,0.6])==(True,2)
+    assert crystallize_event([0.56,0.4,0.57])==(False,None)
+    assert crystallize_event([0.9])==(False,None)
+def test_event_matches_program():
+    p=((0,1,2,3),(2,2,2,4),0.18)
+    a=run_program(31,p); b=run_event(31,p)
+    assert a['cryst']==b['cryst'] and len(b['traj'])==sum(p[1])
+    assert b['confirmed_efficiency']<=b['unconfirmed_efficiency']+1e-12
+    assert (b['confirmed_efficiency']>0)==(b['event'] and b['cryst']>0.5)

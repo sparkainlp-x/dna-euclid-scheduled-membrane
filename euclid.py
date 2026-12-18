@@ -260,3 +260,48 @@ def stress_arm(seeds,prog,**kw):
     cryst=float(np.mean([r['cryst'] for r in rs])); dose=rs[0]['dose']
     return dict(cryst=cryst,dose=dose,efficiency=max(0.0,cryst-0.50)/dose,
                 cryst_per_seed=[r['cryst'] for r in rs])
+
+# --- v0.7.0 crystallize event / fecundity confirmation (toy only) ---
+EVENT_THETA=0.55
+def crystallize_event(traj,theta=EVENT_THETA):
+    """Sustained crossing: cryst(t)>=theta and cryst(t+1)>=theta.
+    Returns (event_bool, latency_t_1based_or_None)."""
+    for i in range(len(traj)-1):
+        if traj[i]>=theta and traj[i+1]>=theta:
+            return True,i+1
+    return False,None
+def run_event(seed,prog,metric='cross',shuffled=False):
+    """run_program dynamics + per-step cryst trajectory + event metrics.
+    Same RNG substreams as run_program, so final cryst matches exactly."""
+    seq,dwell,f=prog
+    r_init=np.random.default_rng(seed+1000003); r_car=np.random.default_rng(seed+2000003)
+    r_sh=np.random.default_rng(seed+4000003)
+    x=r_init.normal(0,0.1,(N,N)); carriers=(r_car.random((N,N))<f).astype(float)
+    weak=weak_mask(FINAL); beta=np.where(weak,1.1,1.8); traj=[]
+    for pi,steps in zip(seq,dwell):
+        target=PATS[pi].copy()
+        if shuffled and pi!=3:
+            target=r_sh.permutation(target.ravel()).reshape(N,N)
+        b=broadcast(carriers,target,metric)
+        for _ in range(steps):
+            x=np.tanh(beta*(1.1*apply_kernel(x,metric)+3.0*b))
+            x=np.where(carriers>0,target,x)
+            traj.append(float(np.mean((np.sign(x)==FINAL)&(np.abs(x)>0.5))))
+    cryst=traj[-1]; dose=float(f*sum(dwell)); T=sum(dwell)
+    event,lat=crystallize_event(traj)
+    base=max(0.0,cryst-0.50)/dose if dose>0 else 0.0
+    return dict(cryst=cryst,dose=dose,traj=traj,event=bool(event),
+        latency=lat,censored_latency=float(lat if event else T+5),
+        confirmed_efficiency=float(base if event else 0.0),
+        unconfirmed_efficiency=float(base))
+def event_arm(seeds,prog,**kw):
+    rs=[run_event(s,prog,**kw) for s in seeds]
+    conf=[r['cryst'] for r in rs if r['event']]
+    unconf=[r['cryst'] for r in rs if not r['event']]
+    return dict(cryst=float(np.mean([r['cryst'] for r in rs])),
+        dose=rs[0]['dose'],
+        event_rate=float(np.mean([r['event'] for r in rs])),
+        censored_latency=float(np.mean([r['censored_latency'] for r in rs])),
+        confirmed_efficiency=float(np.mean([r['confirmed_efficiency'] for r in rs])),
+        unconfirmed_efficiency=float(np.mean([r['unconfirmed_efficiency'] for r in rs])),
+        confirmed_final=conf,unconfirmed_final=unconf)

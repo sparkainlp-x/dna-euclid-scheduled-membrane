@@ -1,0 +1,158 @@
+{
+ "primary": {
+  "arms": {
+   "champion": {
+    "cryst": 0.6118344907407408,
+    "dose": 1.7999999999999998,
+    "event_rate": 0.9375,
+    "censored_latency": 8.645833333333334,
+    "confirmed_efficiency": 0.06020126028806585,
+    "unconfirmed_efficiency": 0.062130272633744855
+   },
+   "champion_shuffled": {
+    "cryst": 0.5992838541666666,
+    "dose": 1.7999999999999998,
+    "event_rate": 0.6875,
+    "censored_latency": 10.520833333333334,
+    "confirmed_efficiency": 0.044829443158436226,
+    "unconfirmed_efficiency": 0.05515769675925927
+   },
+   "single": {
+    "cryst": 0.5664424189814815,
+    "dose": 2.64,
+    "event_rate": 0.5833333333333334,
+    "censored_latency": 24.916666666666668,
+    "confirmed_efficiency": 0.01907091750841751,
+    "unconfirmed_efficiency": 0.025167582947530867
+   },
+   "single_shuffled": {
+    "cryst": 0.5430772569444445,
+    "dose": 2.64,
+    "event_rate": 0.3125,
+    "censored_latency": 26.854166666666668,
+    "confirmed_efficiency": 0.010494484778338945,
+    "unconfirmed_efficiency": 0.017413172523849604
+   },
+   "drop": {
+    "cryst": 0.6468460648148148,
+    "dose": 1.7999999999999998,
+    "event_rate": 1.0,
+    "censored_latency": 2.3541666666666665,
+    "confirmed_efficiency": 0.08158114711934157,
+    "unconfirmed_efficiency": 0.08158114711934157
+   },
+   "alloc_low": {
+    "cryst": 0.5421006944444445,
+    "dose": 1.1,
+    "event_rate": 0.14583333333333334,
+    "censored_latency": 14.083333333333334,
+    "confirmed_efficiency": 0.010423242845117845,
+    "unconfirmed_efficiency": 0.03925978535353535
+   },
+   "no_carrier": {
+    "cryst": 0.26316550925925924,
+    "dose": 0.0,
+    "event_rate": 0.0,
+    "censored_latency": 15.0,
+    "confirmed_efficiency": 0.0,
+    "unconfirmed_efficiency": 0.0
+   }
+  },
+  "claims": {
+   "E1": true,
+   "E2": true,
+   "E3": true,
+   "E4": true,
+   "E5": true,
+   "E6": true,
+   "E7": false,
+   "E8": true,
+   "E9": true,
+   "E10": true
+  },
+  "passed": 9,
+  "detail": {
+   "event_interaction": 0.02083333333333337,
+   "confirmed_final_gap": 0.06352057276156442,
+   "gate_never_inflates": true
+  }
+ },
+ "robustness": {
+  "arms": {
+   "champion": {
+    "cryst": 0.6137514467592592,
+    "dose": 1.7999999999999998,
+    "event_rate": 0.9791666666666666,
+    "censored_latency": 8.333333333333334,
+    "confirmed_efficiency": 0.06255224408436215,
+    "unconfirmed_efficiency": 0.06319524819958848
+   },
+   "champion_shuffled": {
+    "cryst": 0.6059027777777778,
+    "dose": 1.7999999999999998,
+    "event_rate": 0.9375,
+    "censored_latency": 8.9375,
+    "confirmed_efficiency": 0.05676520704732511,
+    "unconfirmed_efficiency": 0.05883487654320988
+   },
+   "single": {
+    "cryst": 0.5662615740740741,
+    "dose": 2.64,
+    "event_rate": 0.6041666666666666,
+    "censored_latency": 24.854166666666668,
+    "confirmed_efficiency": 0.019084617880190797,
+    "unconfirmed_efficiency": 0.025167582947530864
+   },
+   "single_shuffled": {
+    "cryst": 0.5491174768518519,
+    "dose": 2.64,
+    "event_rate": 0.3333333333333333,
+    "censored_latency": 26.6875,
+    "confirmed_efficiency": 0.01061778812429854,
+    "unconfirmed_efficiency": 0.01885171156004489
+   },
+   "drop": {
+    "cryst": 0.6462673611111112,
+    "dose": 1.7999999999999998,
+    "event_rate": 1.0,
+    "censored_latency": 2.3541666666666665,
+    "confirmed_efficiency": 0.0812596450617284,
+    "unconfirmed_efficiency": 0.0812596450617284
+   },
+   "alloc_low": {
+    "cryst": 0.5418475115740741,
+    "dose": 1.1,
+    "event_rate": 0.10416666666666667,
+    "censored_latency": 14.375,
+    "confirmed_efficiency": 0.008384627525252526,
+    "unconfirmed_efficiency": 0.03902961910774411
+   },
+   "no_carrier": {
+    "cryst": 0.25730613425925924,
+    "dose": 0.0,
+    "event_rate": 0.0,
+    "censored_latency": 15.0,
+    "confirmed_efficiency": 0.0,
+    "unconfirmed_efficiency": 0.0
+   }
+  },
+  "claims": {
+   "E1": true,
+   "E2": true,
+   "E3": true,
+   "E4": true,
+   "E5": true,
+   "E6": true,
+   "E7": true,
+   "E8": true,
+   "E9": false,
+   "E10": true
+  },
+  "passed": 9,
+  "detail": {
+   "event_interaction": 0.22916666666666669,
+   "confirmed_final_gap": 0.062047697368421084,
+   "gate_never_inflates": true
+  }
+ }
+}
