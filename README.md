@@ -27,4 +27,12 @@ Schedule is a scaffold, not a shortcut: ordering helps vs disorder, time on fina
 ## Honest limits
 Percentages this testbed only (24x24, tanh majority, structural weak sites).
 Metaphor only; no claim about DNA, cells, brains, nature, or real scheduling systems.
-Files: euclid.py, run_v010.py, run_v020.py, prereg/results v0.1.0-v0.2.0, test_euclid.py, LICENSE.
+v0.3.0 competing schedule programs **7/8 primary + 6/8 robustness** (48/arm, tests 8/8):
+champion efficiency 0.0609/0.0605 vs single scheduled 0.0228/0.0272, static 0.0366/0.0383,
+gen0 best 0.0348/0.0399; diversity preserved unique 1.000 vs plain 0.500/0.708 at no
+efficiency cost; weak repair +0.012/+0.011, cross-euclid +0.030/+0.031.
+FAILs kept: G3 shuffled-target null nearly matches champion (+0.006/+0.001 vs bar 0.02) —
+intermediate content barely matters once early dwell is minimised; G8 robustness dose
+2.16 > 2.11 bar. **Efficiency is allocation (minimise early dwell, maximise carriers),
+not order content; schedule is scaffold, dose is the lever.**
+Files: euclid.py, run_v010.py, run_v020.py, run_v030.py, prereg/results v0.1.0-v0.3.0, test_euclid.py, LICENSE.

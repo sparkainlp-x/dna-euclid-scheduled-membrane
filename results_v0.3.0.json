@@ -1,0 +1,136 @@
+{
+ "primary": {
+  "arms": {
+   "champion": {
+    "cryst": 0.6095558449074074,
+    "dose": 1.7999999999999998,
+    "efficiency": 0.06086435828189303
+   },
+   "preserved_champion": {
+    "cryst": 0.6095558449074074,
+    "dose": 1.7999999999999998,
+    "efficiency": 0.06086435828189303
+   },
+   "single": {
+    "cryst": 0.5601490162037037,
+    "dose": 2.64,
+    "efficiency": 0.02278371825897868
+   },
+   "static": {
+    "cryst": 0.596752025462963,
+    "dose": 2.64,
+    "efficiency": 0.036648494493546596
+   },
+   "shuffled": {
+    "cryst": 0.5988498263888888,
+    "dose": 1.7999999999999998,
+    "efficiency": 0.054916570216049364
+   },
+   "gen0_best": {
+    "cryst": 0.6128472222222222,
+    "dose": 3.2399999999999998,
+    "efficiency": 0.03482938957475994
+   },
+   "champion_euclid": {
+    "cryst": 0.5558087384259259,
+    "dose": 1.7999999999999998,
+    "efficiency": 0.031004854681069963
+   },
+   "champion_weak": {
+    "cryst": 0.6318721064814815,
+    "dose": 1.7999999999999998,
+    "efficiency": 0.07326228137860084
+   },
+   "champion_random_repair": {
+    "cryst": 0.6095558449074074,
+    "dose": 1.7999999999999998,
+    "efficiency": 0.06086435828189303
+   }
+  },
+  "claims": {
+   "G1": true,
+   "G2": true,
+   "G3": false,
+   "G4": true,
+   "G5": true,
+   "G6": true,
+   "G7": true,
+   "G8": true
+  },
+  "passed": 7,
+  "meta": {
+   "champion": "((0, 2, 1, 3), (2, 2, 2, 4), 0.18)",
+   "preserved_champion": "((0, 2, 1, 3), (2, 2, 2, 4), 0.18)",
+   "gen0_best": "((2, 0, 1, 3), (7, 3, 3, 5), 0.18)",
+   "unique_plain": 0.5,
+   "unique_preserved": 1.0
+  }
+ },
+ "robustness": {
+  "arms": {
+   "champion": {
+    "cryst": 0.6306061921296297,
+    "dose": 2.16,
+    "efficiency": 0.060465829689643355
+   },
+   "preserved_champion": {
+    "cryst": 0.6141131365740741,
+    "dose": 1.7999999999999998,
+    "efficiency": 0.06339618698559671
+   },
+   "single": {
+    "cryst": 0.5718677662037037,
+    "dose": 2.64,
+    "efficiency": 0.027222638713524136
+   },
+   "static": {
+    "cryst": 0.6009837962962964,
+    "dose": 2.64,
+    "efficiency": 0.03825143799102136
+   },
+   "shuffled": {
+    "cryst": 0.6288700810185185,
+    "dose": 2.16,
+    "efficiency": 0.059662074545610407
+   },
+   "gen0_best": {
+    "cryst": 0.6291956018518519,
+    "dose": 3.2399999999999998,
+    "efficiency": 0.039875185756744404
+   },
+   "champion_euclid": {
+    "cryst": 0.5639467592592592,
+    "dose": 2.16,
+    "efficiency": 0.02960498113854592
+   },
+   "champion_weak": {
+    "cryst": 0.6534288194444445,
+    "dose": 2.16,
+    "efficiency": 0.0710318608539095
+   },
+   "champion_random_repair": {
+    "cryst": 0.6306061921296297,
+    "dose": 2.16,
+    "efficiency": 0.060465829689643355
+   }
+  },
+  "claims": {
+   "G1": true,
+   "G2": true,
+   "G3": false,
+   "G4": true,
+   "G5": true,
+   "G6": true,
+   "G7": true,
+   "G8": false
+  },
+  "passed": 6,
+  "meta": {
+   "champion": "((0, 1, 2, 3), (2, 2, 2, 6), 0.18)",
+   "preserved_champion": "((0, 1, 2, 3), (2, 2, 2, 4), 0.18)",
+   "gen0_best": "((1, 0, 2, 3), (2, 3, 7, 6), 0.18)",
+   "unique_plain": 0.7083333333333334,
+   "unique_preserved": 1.0
+  }
+ }
+}
