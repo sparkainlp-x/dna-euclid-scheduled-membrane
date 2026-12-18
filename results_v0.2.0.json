@@ -1,0 +1,50 @@
+{
+ "primary": {
+  "values": {
+   "coarse_cross": 0.8196976273148149,
+   "coarse_euclid": 0.6686559606481483,
+   "fine_cross": 0.3582899305555555,
+   "fine_euclid": 0.3186125578703704,
+   "cross_sched": 0.5659360532407408,
+   "cross_random": 0.5530598958333334,
+   "euclid_sched": 0.5259331597222222,
+   "euclid_shuffled": 0.4710648148148148,
+   "weak": 0.5890480324074074,
+   "random_repair": 0.5659360532407408,
+   "static": 0.5939670138888888
+  },
+  "claims": {
+   "F1": true,
+   "F2": true,
+   "F3": true,
+   "F4": true,
+   "F5": true,
+   "F6": true
+  },
+  "passed": 6
+ },
+ "robustness": {
+  "values": {
+   "coarse_cross": 0.814670138888889,
+   "coarse_euclid": 0.6759982638888887,
+   "fine_cross": 0.35615596064814814,
+   "fine_euclid": 0.3156105324074074,
+   "cross_sched": 0.5627531828703703,
+   "cross_random": 0.5455729166666666,
+   "euclid_sched": 0.5211226851851852,
+   "euclid_shuffled": 0.4682436342592593,
+   "weak": 0.5841652199074074,
+   "random_repair": 0.5627531828703703,
+   "static": 0.6025390625
+  },
+  "claims": {
+   "F1": true,
+   "F2": true,
+   "F3": true,
+   "F4": true,
+   "F5": true,
+   "F6": true
+  },
+  "passed": 6
+ }
+}
