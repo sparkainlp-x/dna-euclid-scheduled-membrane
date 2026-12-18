@@ -120,3 +120,10 @@ prereg/results v0.13.0-v0.14.0.
 ## Band-straddling guard (reviewer audit, 2026-12-18)
 Post-removal band mean 0.519 SD 0.042 straddles gate 0.55; roughly a quarter sits above 0.55 on Gaussian tails alone. Headline claim is decay + paired contrast, NOT "below-gate collapse". Paired separation explicit; 0.0601 measured mean, not hard cutoff.
 Most scrutinize first: G3 v0.3 shuffled-target FAIL (+0.006/+0.001 vs 0.02 bar) and R1 unpaired AUC FAIL (0.58-0.60) — both kept forever.
+
+## Notebook
+`gravity_membrane_notebook.ipynb` (+ runnable `gravity_membrane_notebook.py`,
+same cells): crystallize event, carrier-removal decay, "gravity" as
+common-mode bias sweep err=(1-f)B, tight-band distribution, paired margin
+bootstrap. Classical toy only; **no real-gravity claim** — gravity here is
+a common-mode pull metaphor. Verified executes end to end.
