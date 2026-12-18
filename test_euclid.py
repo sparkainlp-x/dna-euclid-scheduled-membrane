@@ -66,3 +66,13 @@ def test_decay_control_and_shock():
     c=run_decay(41,p,'control'); s=run_decay(41,p,'common_mode')
     assert len(c['post'])==10 and c['pre_cryst']==run_event(41,p)['cryst']
     assert 0<=s['final']<=1 and s['dip'] in (True,False)
+from euclid import distribution_stats
+def test_distribution_stats_unimodal_vs_bimodal():
+    import numpy as np
+    rng=np.random.default_rng(7)
+    uni=distribution_stats(rng.normal(0.52,0.03,400))
+    bi=distribution_stats(np.concatenate([rng.normal(0.40,0.02,200),
+                                          rng.normal(0.64,0.02,200)]))
+    assert uni['bimodality_coefficient']<bi['bimodality_coefficient']
+    assert bi['bic_2comp']<bi['bic_1comp']-10
+    assert sum(uni['hist_counts'])==400 and uni['iqr']>0

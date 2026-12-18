@@ -95,3 +95,24 @@ v0.12.0 corrected **10/10 + 10/10 (100%)** fresh seeds. **Paired margin
 strong, unpaired AUC weak; two-stage filter trades recall for FP;
 ratchet needs carriers, decays without them.** Files add:
 run_v0110.py, run_v0120.py, prereg/results v0.11.0-v0.12.0.
+v0.13.0 recovery-distribution audit **9/10 + 9/10** (192/arm, tests
+18/18): post-carrier-removal final cryst is a **tight unimodal band
+straddling the 0.55 gate, not bimodal collapse-vs-holdout** — mean
+0.519/0.522, SD 0.042/0.044, IQR 0.052/0.057, collapse 0.361/0.331,
+middle [0.50,0.55) 0.422/0.431 (largest group), recovered
+0.217/0.238; bimodality coefficient 0.361/0.427 <= 0.555, GMM BIC
+1-comp wins or ties. corr(pre_cryst,final) +0.653/+0.668. FAIL kept:
+T10 weak-site coverage corr -0.088/-0.001 — placement predicts
+nothing after removal. v0.14.0 corrected **10/10 + 10/10 (100%)**
+fresh seeds: recovery 0.278/0.242, middle 0.389/0.444, BC
+0.431/0.357, corr(carrier fraction,final) +0.224/+0.205 with weak
+coverage null. **The 0.28 recovery ceiling is a gate-crossing
+fraction of one band centred just under 0.55; pre-shock strength
+first, carrier count second, weak placement never.**
+**Gate honesty (paired, not unpaired): champion-vs-shuffled
+separation is a same-seed paired margin (+21%, bootstrap CI
+[0.0069,0.0138]); unpaired AUC is weak (0.58-0.60) and distributions
+overlap heavily. 0.0601 is a measured mean confirmed efficiency,
+NOT a hard cutoff — it does not separate arbitrary unlabeled runs,
+and no test asserts it.** Files add: run_v0130.py, run_v0140.py,
+prereg/results v0.13.0-v0.14.0.

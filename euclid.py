@@ -364,3 +364,37 @@ def run_decay(seed,prog,shock='control',metric='cross',extra=10):
         traj=traj,post=post,final=float(post[-1]),
         dip=bool(any(v<EVENT_THETA for v in post)),
         recovered=bool(post[-1]>=EVENT_THETA))
+
+# --- v0.13.0 recovery distribution audit (toy only) ---
+def _gmm_bic(x,k):
+    """Deterministic EM Gaussian mixture BIC (1D). Init means at quantiles."""
+    x=np.asarray(x,float); n=len(x)
+    if k==1:
+        mu,sd=float(x.mean()),float(x.std(ddof=0)) or 1e-9
+        ll=float(np.sum(-0.5*np.log(2*np.pi*sd**2)-((x-mu)**2)/(2*sd**2)))
+        return -2*ll+2*np.log(n)
+    mu=np.quantile(x,[0.25,0.75]).astype(float); sd=np.array([x.std()]*2)+1e-6
+    w=np.array([0.5,0.5])
+    for _ in range(300):
+        dens=np.stack([w[j]*np.exp(-((x-mu[j])**2)/(2*sd[j]**2))/(sd[j]*np.sqrt(2*np.pi))
+                       for j in range(2)])
+        resp=dens/np.maximum(dens.sum(axis=0),1e-300); nk=resp.sum(axis=1)
+        w=nk/n; mu=(resp*x).sum(axis=1)/nk
+        sd=np.sqrt((resp*(x-mu[:,None])**2).sum(axis=1)/nk)+1e-9
+    dens=np.stack([w[j]*np.exp(-((x-mu[j])**2)/(2*sd[j]**2))/(sd[j]*np.sqrt(2*np.pi))
+                   for j in range(2)])
+    ll=float(np.sum(np.log(np.maximum(dens.sum(axis=0),1e-300))))
+    return -2*ll+5*np.log(n)
+def distribution_stats(x):
+    x=np.asarray(x,float); mu,sd=float(x.mean()),float(x.std(ddof=1))
+    z=(x-mu)/(x.std(ddof=0) or 1e-9); skew=float(np.mean(z**3)); kurt=float(np.mean(z**4))
+    bins=[0,0.40,0.45,0.50,0.525,0.55,0.575,0.60,1.0]
+    hist,_=np.histogram(x,bins=bins)
+    qs=[5,10,25,50,75,90,95]
+    return dict(n=int(len(x)),mean=mu,sd=sd,
+        quantiles={str(q):float(np.percentile(x,q)) for q in qs},
+        iqr=float(np.percentile(x,75)-np.percentile(x,25)),
+        skew=skew,kurtosis=kurt,bimodality_coefficient=float((skew**2+1)/kurt),
+        hist_bins=bins,hist_counts=[int(c) for c in hist],
+        hist_frac=[float(c/len(x)) for c in hist],
+        bic_1comp=float(_gmm_bic(x,1)),bic_2comp=float(_gmm_bic(x,2)))
