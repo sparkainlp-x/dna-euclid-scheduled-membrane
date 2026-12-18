@@ -1,0 +1,216 @@
+{
+ "primary": {
+  "claims": {
+   "R1": false,
+   "R2": true,
+   "R3": true,
+   "R4": true,
+   "R5": true,
+   "R6": true,
+   "R7": true,
+   "R8": true,
+   "R9": false,
+   "R10": true
+  },
+  "passed": 8,
+  "detail": {
+   "auc_gate": 0.5807291666666666,
+   "auc_eff": 0.5947808159722222,
+   "roc": {
+    "0.0": {
+     "tp": 0.9479166666666666,
+     "fp": 0.7864583333333334
+    },
+    "0.04": {
+     "tp": 0.9322916666666666,
+     "fp": 0.7760416666666666
+    },
+    "0.05": {
+     "tp": 0.7864583333333334,
+     "fp": 0.6770833333333334
+    },
+    "0.055": {
+     "tp": 0.6354166666666666,
+     "fp": 0.5
+    },
+    "0.0601": {
+     "tp": 0.515625,
+     "fp": 0.3802083333333333
+    },
+    "0.065": {
+     "tp": 0.390625,
+     "fp": 0.2708333333333333
+    }
+   },
+   "champ_eff_mean": 0.05908605002572018,
+   "champ_eff_sd": 0.01836039834809028,
+   "champ_eff_se": 0.0013250476160873354,
+   "sh_eff_mean": 0.04879296071244856,
+   "sh_eff_sd": 0.02779280509071728,
+   "sh_eff_se": 0.002005772937582553,
+   "margin": 0.010293089313271608,
+   "margin_ci95": [
+    0.0069173177083333365,
+    0.013779502837255661
+   ],
+   "relative_margin": 0.21095439102234126,
+   "paired_win_rate": 0.6458333333333333,
+   "gate_tp": 0.9479166666666666,
+   "gate_fp": 0.7864583333333334,
+   "decay": {
+    "control": {
+     "dip_rate": 0.0,
+     "recovery_rate": 1.0,
+     "final_cryst": 0.6453540943287037,
+     "pre_event_rate": 0.9479166666666666
+    },
+    "flip30": {
+     "dip_rate": 0.4945054945054945,
+     "recovery_rate": 1.0,
+     "final_cryst": 0.6467375578703703,
+     "pre_event_rate": 0.9479166666666666
+    },
+    "noise1": {
+     "dip_rate": 0.0,
+     "recovery_rate": 1.0,
+     "final_cryst": 0.6449200665509259,
+     "pre_event_rate": 0.9479166666666666
+    },
+    "common_mode": {
+     "dip_rate": 1.0,
+     "recovery_rate": 0.7527472527472527,
+     "final_cryst": 0.5690646701388888,
+     "pre_event_rate": 0.9479166666666666
+    },
+    "carrier_removal": {
+     "dip_rate": 0.8626373626373627,
+     "recovery_rate": 0.2802197802197802,
+     "final_cryst": 0.5204173900462963,
+     "pre_event_rate": 0.9479166666666666
+    }
+   },
+   "cryst_decrease_step_frac": 0.3287037037037037,
+   "signature": {
+    "n_pass": 96,
+    "n_fail": 96,
+    "passer_latency": 8.34375,
+    "failer_latency": 11.40625,
+    "passer_cryst": 0.6240053530092592,
+    "failer_cryst": 0.578342013888889,
+    "passer_carrier_frac": 0.18630642361111108,
+    "failer_carrier_frac": 0.17201967592592593,
+    "passer_weak_coverage": 0.18126578282828285,
+    "failer_weak_coverage": 0.175228851010101,
+    "passer_carrier_asym": 0.026186342592592587,
+    "failer_carrier_asym": 0.02582465277777778
+   }
+  }
+ },
+ "robustness": {
+  "claims": {
+   "R1": false,
+   "R2": true,
+   "R3": true,
+   "R4": true,
+   "R5": true,
+   "R6": true,
+   "R7": true,
+   "R8": true,
+   "R9": false,
+   "R10": true
+  },
+  "passed": 8,
+  "detail": {
+   "auc_gate": 0.5885416666666666,
+   "auc_eff": 0.5836724175347222,
+   "roc": {
+    "0.0": {
+     "tp": 0.96875,
+     "fp": 0.7916666666666666
+    },
+    "0.04": {
+     "tp": 0.9479166666666666,
+     "fp": 0.7760416666666666
+    },
+    "0.05": {
+     "tp": 0.8072916666666666,
+     "fp": 0.6666666666666666
+    },
+    "0.055": {
+     "tp": 0.6354166666666666,
+     "fp": 0.5260416666666666
+    },
+    "0.0601": {
+     "tp": 0.484375,
+     "fp": 0.3854166666666667
+    },
+    "0.065": {
+     "tp": 0.3541666666666667,
+     "fp": 0.2552083333333333
+    }
+   },
+   "champ_eff_mean": 0.059151355131172846,
+   "champ_eff_sd": 0.015823899490252712,
+   "champ_eff_se": 0.0011419915787908733,
+   "sh_eff_mean": 0.048677420910493825,
+   "sh_eff_sd": 0.027195758617063758,
+   "sh_eff_se": 0.0019626848197972307,
+   "margin": 0.010473934220679012,
+   "margin_ci95": [
+    0.00748999324845679,
+    0.01369410385320216
+   ],
+   "relative_margin": 0.2151702786377709,
+   "paired_win_rate": 0.625,
+   "gate_tp": 0.96875,
+   "gate_fp": 0.7916666666666666,
+   "decay": {
+    "control": {
+     "dip_rate": 0.0,
+     "recovery_rate": 1.0,
+     "final_cryst": 0.6445764612268519,
+     "pre_event_rate": 0.96875
+    },
+    "flip30": {
+     "dip_rate": 0.5,
+     "recovery_rate": 1.0,
+     "final_cryst": 0.6453721788194445,
+     "pre_event_rate": 0.96875
+    },
+    "noise1": {
+     "dip_rate": 0.005376344086021506,
+     "recovery_rate": 1.0,
+     "final_cryst": 0.6448386863425926,
+     "pre_event_rate": 0.96875
+    },
+    "common_mode": {
+     "dip_rate": 1.0,
+     "recovery_rate": 0.7688172043010753,
+     "final_cryst": 0.5694986979166666,
+     "pre_event_rate": 0.96875
+    },
+    "carrier_removal": {
+     "dip_rate": 0.9139784946236559,
+     "recovery_rate": 0.20967741935483872,
+     "final_cryst": 0.5143590856481481,
+     "pre_event_rate": 0.96875
+    }
+   },
+   "cryst_decrease_step_frac": 0.3240740740740741,
+   "signature": {
+    "n_pass": 101,
+    "n_fail": 91,
+    "passer_latency": 8.316831683168317,
+    "failer_latency": 11.527472527472527,
+    "passer_cryst": 0.6219059405940595,
+    "failer_cryst": 0.5757593101343103,
+    "passer_carrier_frac": 0.18686399889989,
+    "failer_carrier_frac": 0.1736492673992674,
+    "passer_weak_coverage": 0.1848934893489349,
+    "failer_weak_coverage": 0.17536630036630038,
+    "passer_carrier_asym": 0.022861661166116615,
+    "failer_carrier_asym": 0.02327533577533578
+   }
+  }
+ }
+}

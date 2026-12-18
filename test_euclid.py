@@ -60,3 +60,9 @@ def test_event_metrics_duration_reentry():
     assert event_metrics([0.56,0.4,0.57],dur=2)['event'] is False
     assert event_metrics([0.6,0.6,0.6],dur=3)['latency']==1
     assert event_metrics([0.6,0.6],dur=5)['event'] is False
+from euclid import run_decay
+def test_decay_control_and_shock():
+    p=((0,1,2,3),(2,2,2,4),0.18)
+    c=run_decay(41,p,'control'); s=run_decay(41,p,'common_mode')
+    assert len(c['post'])==10 and c['pre_cryst']==run_event(41,p)['cryst']
+    assert 0<=s['final']<=1 and s['dip'] in (True,False)

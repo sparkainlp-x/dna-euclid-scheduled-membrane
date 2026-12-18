@@ -325,3 +325,42 @@ def event_metrics(traj,theta=EVENT_THETA,dur=2):
         elif seen_dip and v>=theta: reentry=True
     return dict(event=True,latency=start+1,dip=bool(dip),reentry=bool(reentry),
                 final=float(traj[-1]))
+
+# --- v0.11.0 decay / ratchet-vs-artifact (toy only) ---
+def run_decay(seed,prog,shock='control',metric='cross',extra=10):
+    """Champion dynamics, then continue extra final-target steps under shock.
+    shock: control|flip30|noise1|common_mode|carrier_removal.
+    Same RNG substreams as run_event for the pre-shock phase."""
+    seq,dwell,f=prog
+    r_init=np.random.default_rng(seed+1000003); r_car=np.random.default_rng(seed+2000003)
+    r_shock=np.random.default_rng(seed+5000003)
+    x=r_init.normal(0,0.1,(N,N)); carriers=(r_car.random((N,N))<f).astype(float)
+    weak=weak_mask(FINAL); beta=np.where(weak,1.1,1.8); traj=[]
+    def cryst_of(xx):
+        return float(np.mean((np.sign(xx)==FINAL)&(np.abs(xx)>0.5)))
+    for pi,steps in zip(seq,dwell):
+        target=PATS[pi].copy(); b=broadcast(carriers,target,metric)
+        for _ in range(steps):
+            x=np.tanh(beta*(1.1*apply_kernel(x,metric)+3.0*b))
+            x=np.where(carriers>0,target,x); traj.append(cryst_of(x))
+    pre_event,_=crystallize_event(traj); pre_cryst=traj[-1]
+    if shock=='flip30':
+        mask=(r_shock.random((N,N))<0.30)&(carriers==0); x=np.where(mask,-x,x)
+    elif shock=='noise1':
+        x=x+r_shock.normal(0,1.0,(N,N))
+    post=[]
+    b=broadcast(carriers,FINAL,metric)
+    for t in range(extra):
+        if shock=='carrier_removal':
+            x=np.tanh(beta*(1.1*apply_kernel(x,metric)))
+        elif shock=='common_mode' and t<5:
+            x=np.tanh(beta*(1.1*apply_kernel(x,metric)+3.0*b-2.0*FINAL))
+            x=np.where(carriers>0,FINAL,x)
+        else:
+            x=np.tanh(beta*(1.1*apply_kernel(x,metric)+3.0*b))
+            x=np.where(carriers>0,FINAL,x)
+        post.append(cryst_of(x))
+    return dict(pre_event=bool(pre_event),pre_cryst=float(pre_cryst),
+        traj=traj,post=post,final=float(post[-1]),
+        dip=bool(any(v<EVENT_THETA for v in post)),
+        recovered=bool(post[-1]>=EVENT_THETA))

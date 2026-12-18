@@ -81,3 +81,17 @@ allocation gain anti-Goodhart (permuted null +0.004/+0.005, bottom-half
 laws **10/10 + 10/10 (100%)** fresh seeds. **Locked once fired, sharp
 gate boundary, steep carrier threshold, anti-Goodhart allocation.**
 Files add: run_v090.py, run_v0100.py, prereg/results v0.9.0-v0.10.0.
+v0.11.0 reviewer stress ROC/CI/ratchet **8/10 + 8/10** (192/arm, tests
+17/17): AUC gate 0.581/0.589 vs AUC eff 0.595/0.584 (R1 FAIL both —
+unpaired separation weak); joint eff>=0.055 TP 0.635 FP 0.500/0.526,
+eff>=0.0601 TP 0.516/0.484 FP 0.380/0.385; paired margin
++0.0103/+0.0105 CI [0.0069,0.0138]/[0.0075,0.0137] relative +21%;
+decay real (flip30 dip 0.495 recovery 1.000; common-mode dip 1.000;
+carrier removal dip 0.863/0.914 final 0.520/0.514 vs control 0.645);
+cryst-decrease steps 0.329/0.324 (R9 FAIL — not monotone); shuffled
+passers carrier-lucky (carrier frac 0.186/0.187 vs 0.172/0.174).
+0.0601 is a measured mean, nowhere in tests; S10 bar was margin>=0.003.
+v0.12.0 corrected **10/10 + 10/10 (100%)** fresh seeds. **Paired margin
+strong, unpaired AUC weak; two-stage filter trades recall for FP;
+ratchet needs carriers, decays without them.** Files add:
+run_v0110.py, run_v0120.py, prereg/results v0.11.0-v0.12.0.
