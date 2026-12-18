@@ -21,3 +21,17 @@ def test_program_deterministic():
 def test_evolve_small():
     out=evolve_schedules(999000,popn=8,gens=2)
     assert out['champion'][0][-1]==3 and 0<out['unique_fraction']<=1
+from euclid import run_tracked, pattern_symmetry, population_snapshot
+def test_tracked_matches_program():
+    p=((0,2,1,3),(2,2,2,4),0.18)
+    a=run_program(13,p); b=run_tracked(13,p)
+    assert a['cryst']==b['cryst'] and a['efficiency']==b['efficiency']
+    assert len(b['traj'])==1+sum(p[1]) and b['inter_end']==sum(p[1][:3])
+def test_pattern_symmetry():
+    ps=pattern_symmetry()
+    assert all(abs(ps[i]['refl_corr']+1)<1e-9 for i in range(3))
+    assert abs(ps[3]['refl_corr'])<=0.05
+def test_history_tracked():
+    out=evolve_schedules(999000,popn=8,gens=2)
+    assert len(out['history'])==3 and out['history'][0]['gen']==0
+    assert 0<out['history'][-1]['unique_fraction']<=1

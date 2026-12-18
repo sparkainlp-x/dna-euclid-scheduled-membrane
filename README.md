@@ -36,3 +36,17 @@ intermediate content barely matters once early dwell is minimised; G8 robustness
 2.16 > 2.11 bar. **Efficiency is allocation (minimise early dwell, maximise carriers),
 not order content; schedule is scaffold, dose is the lever.**
 Files: euclid.py, run_v010.py, run_v020.py, run_v030.py, prereg/results v0.1.0-v0.3.0, test_euclid.py, LICENSE.
+v0.4.0 symmetry tracking **9/10 primary + 8/10 robustness** (tests 11/11):
+intermediate patterns reflection-antisymmetric (refl_corr -1), final breaks
+it (0.0); state refl -0.42/-0.45 at intermediate end -> +0.16/+0.13 final;
+overlap only in final stage; G3/G8 corrected laws hold (content erasure
+interaction +0.013/+0.008 cryst; efficiency >=2x single at lower dose).
+FAILs kept: H8 robustness breaking generation 4>3; H10 trans2 stage-specific,
+below shuffled. v0.5.0 corrected symmetry laws **10/10 + 10/10 (100%)** fresh
+seeds: breaking generation 3/3, early-dwell gen4/gen0 0.511/0.527, trans2
+peak 0.711/0.708 decaying to 0.090/0.087, carrier placement symmetry null
+(corr +0.068/+0.139) vs allocation corr +0.433/+0.614.
+**Reflection antisymmetry universal, translation symmetry stage-specific;
+competition breaks population symmetry early; allocation, not placement
+symmetry, is the lever.**
+Files add: run_v040.py, run_v050.py, prereg/results v0.4.0-v0.5.0.

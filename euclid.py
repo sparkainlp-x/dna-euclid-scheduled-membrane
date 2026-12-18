@@ -143,6 +143,7 @@ def evolve_schedules(base,preserve=False,popn=24,gens=8):
         fit=np.array([program_arm(seeds,p)['efficiency'] for p in population])
         return population[int(np.argmax(fit))]
     gen0_best=validate(pop)
+    history=[dict(gen=0,**population_snapshot(pop))]
     for g in range(gens):
         seeds=[base+1000+g*100+i for i in range(4)]
         fit=np.array([program_arm(seeds,p)['efficiency'] for p in pop])
@@ -159,5 +160,70 @@ def evolve_schedules(base,preserve=False,popn=24,gens=8):
                 child=_mutate(child,rng,0.8)
             new.append(child)
         pop=new
+        history.append(dict(gen=g+1,**population_snapshot(pop)))
     return dict(champion=validate(pop),gen0_best=gen0_best,
-                unique_fraction=len(set(pop))/popn)
+                unique_fraction=len(set(pop))/popn,history=history)
+
+# --- v0.4.0 symmetry tracking (toy only) ---
+def _sym_ratio(x,y):
+    return float(np.mean(x*y)/max(np.mean(x*x),1e-12))
+def pattern_symmetry():
+    out=[]
+    for p in PATS:
+        out.append(dict(refl_corr=float(np.mean(p*np.fliplr(p))),
+                        trans2_corr=float(np.mean(p*np.roll(p,2,axis=1))),
+                        mean=float(p.mean())))
+    return out
+def run_tracked(seed,prog,metric='cross',shuffled=False):
+    """run_program with per-step symmetry trajectory. Same RNG substreams and
+    dynamics as run_program, so cryst/dose/efficiency match exactly."""
+    seq,dwell,f=prog
+    r_init=np.random.default_rng(seed+1000003); r_car=np.random.default_rng(seed+2000003)
+    r_sh=np.random.default_rng(seed+4000003)
+    x=r_init.normal(0,0.1,(N,N)); carriers=(r_car.random((N,N))<f).astype(float)
+    weak=weak_mask(FINAL); beta=np.where(weak,1.1,1.8)
+    traj=[]
+    def snap(stage):
+        traj.append(dict(stage=int(stage),order=float(np.mean(np.abs(x))),
+            overlap=float(np.mean(x*FINAL)),refl=_sym_ratio(x,np.fliplr(x)),
+            trans2=_sym_ratio(x,np.roll(x,2,axis=1)),
+            lr_asym=float(abs(x[:,:N//2].mean()-x[:,N//2:].mean()))))
+    snap(-1)
+    for pi,steps in zip(seq,dwell):
+        target=PATS[pi].copy()
+        if shuffled and pi!=3:
+            target=r_sh.permutation(target.ravel()).reshape(N,N)
+        b=broadcast(carriers,target,metric)
+        for _ in range(steps):
+            x=np.tanh(beta*(1.1*apply_kernel(x,metric)+3.0*b))
+            x=np.where(carriers>0,target,x); snap(pi)
+    cryst=float(np.mean((np.sign(x)==FINAL)&(np.abs(x)>0.5)))
+    dose=float(f*sum(dwell))
+    # snapshot index at end of intermediate stages: init snap 0 + dwell[:3] steps
+    inter_end=sum(dwell[:3])
+    return dict(cryst=cryst,dose=dose,efficiency=max(0.0,cryst-0.50)/dose,
+        traj=traj,inter_end=inter_end,
+        carrier_asym=float(abs(carriers[:,:N//2].mean()-carriers[:,N//2:].mean())),
+        carrier_frac=float(carriers.mean()),
+        carrier_refl=float(np.mean(carriers*np.fliplr(carriers))))
+def tracked_arm(seeds,prog,**kw):
+    rs=[run_tracked(s,prog,**kw) for s in seeds]
+    cryst=float(np.mean([r['cryst'] for r in rs])); dose=rs[0]['dose']
+    n=len(rs[0]['traj'])
+    traj=[{k:float(np.mean([r['traj'][j][k] for r in rs])) for k in
+           ('order','overlap','refl','trans2','lr_asym')} for j in range(n)]
+    return dict(cryst=cryst,dose=dose,efficiency=max(0.0,cryst-0.50)/dose,
+        traj=traj,inter_end=rs[0]['inter_end'],
+        carrier_asym=[r['carrier_asym'] for r in rs],
+        carrier_frac=[r['carrier_frac'] for r in rs],
+        cryst_per_seed=[r['cryst'] for r in rs])
+def population_snapshot(pop):
+    orders={}
+    for p in pop: orders[p[0]]=orders.get(p[0],0)+1
+    return dict(mean_early_dwell=float(np.mean([sum(p[1][:3]) for p in pop])),
+        mean_final_dwell=float(np.mean([p[1][3] for p in pop])),
+        mean_f=float(np.mean([p[2] for p in pop])),
+        unique_fraction=len(set(pop))/len(pop),
+        mean_dwell_symmetry=float(np.mean(
+            [1-np.std(p[1])/np.mean(p[1]) for p in pop])),
+        modal_order_share=max(orders.values())/len(pop))
