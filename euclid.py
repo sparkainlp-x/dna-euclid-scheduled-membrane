@@ -305,3 +305,23 @@ def event_arm(seeds,prog,**kw):
         confirmed_efficiency=float(np.mean([r['confirmed_efficiency'] for r in rs])),
         unconfirmed_efficiency=float(np.mean([r['unconfirmed_efficiency'] for r in rs])),
         confirmed_final=conf,unconfirmed_final=unconf)
+
+# --- v0.9.0 event boundary stress (toy only) ---
+def event_metrics(traj,theta=EVENT_THETA,dur=2):
+    """First run of dur consecutive cryst>=theta; dip/re-entry after event."""
+    run=0; start=None
+    for i,v in enumerate(traj):
+        run=run+1 if v>=theta else 0
+        if run>=dur:
+            start=i-dur+1; break
+    if start is None:
+        return dict(event=False,latency=None,dip=False,reentry=False,
+                    final=float(traj[-1]) if traj else 0.0)
+    after=traj[start+dur:]
+    dip=any(v<theta for v in after)
+    reentry=False; seen_dip=False
+    for v in after:
+        if v<theta: seen_dip=True
+        elif seen_dip and v>=theta: reentry=True
+    return dict(event=True,latency=start+1,dip=bool(dip),reentry=bool(reentry),
+                final=float(traj[-1]))

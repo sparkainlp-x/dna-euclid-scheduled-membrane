@@ -71,3 +71,13 @@ champion rate 0.958/0.948, single 0.646/0.562, single shuffle drop
 allocation gates confirmation; content loss bounded for champion,
 severe for long-dwell single.** Files add: run_v070.py, run_v080.py,
 prereg/results v0.7.0-v0.8.0.
+v0.9.0 event boundary stress **8/10 + 9/10** (tests 16/16): theta sweep
+0.53:1.000/0.990 -> 0.57:0.771/0.802 -> 0.60:0.292/0.396, S1 FAIL both
+(boundary sharp); duration dur2-dur3 0.229 primary S2 FAIL; dip/re-entry
+0.000, locked 1.000; carrier sweep f0.11 0.083/0.167 -> f0.18 0.927/0.896;
+allocation gain anti-Goodhart (permuted null +0.004/+0.005, bottom-half
++0.079/+0.084, corr -0.58/-0.59); champion-shuffled sneaks past gate
+0.781/0.729, confirmed efficiency separates. v0.10.0 corrected boundary
+laws **10/10 + 10/10 (100%)** fresh seeds. **Locked once fired, sharp
+gate boundary, steep carrier threshold, anti-Goodhart allocation.**
+Files add: run_v090.py, run_v0100.py, prereg/results v0.9.0-v0.10.0.

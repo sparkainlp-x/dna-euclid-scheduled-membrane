@@ -53,3 +53,10 @@ def test_event_matches_program():
     assert a['cryst']==b['cryst'] and len(b['traj'])==sum(p[1])
     assert b['confirmed_efficiency']<=b['unconfirmed_efficiency']+1e-12
     assert (b['confirmed_efficiency']>0)==(b['event'] and b['cryst']>0.5)
+from euclid import event_metrics
+def test_event_metrics_duration_reentry():
+    assert event_metrics([0.56,0.57,0.4,0.6],dur=2)['dip'] is True
+    assert event_metrics([0.56,0.57,0.4,0.6],dur=2)['reentry'] is True
+    assert event_metrics([0.56,0.4,0.57],dur=2)['event'] is False
+    assert event_metrics([0.6,0.6,0.6],dur=3)['latency']==1
+    assert event_metrics([0.6,0.6],dur=5)['event'] is False
